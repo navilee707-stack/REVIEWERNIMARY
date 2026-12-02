@@ -18,9 +18,9 @@ main{max-width:920px;margin:0 auto;padding:18px 14px 70px}
 .view{display:none}.view.on{display:block}
 .tools{position:sticky;top:53px;background:var(--bg);padding:8px 0;z-index:5}
 #q{width:100%;padding:12px 14px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.pills a{font-size:.85rem;padding:4px 11px;border-radius:99px;background:var(--acc2);color:var(--acc);text-decoration:none;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 16px;margin:16px 0;scroll-margin-top:130px}
+.pills{display:flex;flex-wrap:nowrap;gap:6px;margin:8px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+.pills a{flex:none;white-space:nowrap;font-size:.85rem;padding:4px 11px;border-radius:99px;background:var(--acc2);color:var(--acc);text-decoration:none;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 16px;margin:16px 0;scroll-margin-top:125px}
 .card h2{color:var(--acc);margin:14px 0 6px;font-size:1.35rem}
 .card h3{margin:14px 0 4px;font-size:1.05rem}
 ul,ol{padding-left:22px;margin:6px 0}li{margin:3px 0}
@@ -59,6 +59,7 @@ mark{background:#000;color:#fff}
 .qq.bad{border-style:dashed}
 #score{border:3px solid #000}
 .card,.qq,#q,.tools{box-shadow:none}
+@media(max-width:560px){.tools{padding:6px 0}#q{padding:9px 12px}.pills a{font-size:.8rem;padding:3px 10px}}
 </style>
 </head>
 <body>
@@ -288,7 +289,7 @@ Flowchart: Start (terminal) → Read C (I/O) → F = C*1.8+32 (process) → Disp
 function show(n){[1,2].forEach(i=>{document.getElementById('v'+i).classList.toggle('on',i==n);document.getElementById('t'+i).classList.toggle('on',i==n)});scrollTo(0,0)}
 /* reviewer: pills + search */
 const cards=[...document.querySelectorAll('.card')];
-document.getElementById('pills').innerHTML=cards.map(c=>'<a href="#'+c.id+'">'+c.querySelector('h2').textContent.replace(/^\d+\.\s*/,'').slice(0,26)+'</a>').join('');
+document.getElementById('pills').innerHTML=cards.map(c=>'<a href="#'+c.id+'">'+c.querySelector('h2').textContent.replace(/^\d+\.\s*/,'')+'</a>').join('');
 cards.forEach(c=>c.dataset.o=c.innerHTML);
 document.getElementById('q').addEventListener('input',e=>{
  const v=e.target.value.trim(),re=v&&new RegExp('('+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');let n=0;
